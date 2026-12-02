@@ -1,0 +1,239 @@
+{
+  "project_name": "DostawaCena (FakturoWeryfikator) - B2B Delivery & Price Audit App",
+  "archetype": "Archetype 4: Swiss & High-Contrast (Modern Business Clarity) + Warm European Ledger Touch",
+  "design_philosophy": "Precision financial clarity for busy European entrepreneurs, restaurant managers, retail owners, and procurement leads. Calibrated for instant comprehension: 'Było / Stało' (Was / Now) delta detection without visual clutter or neon distractions. Calm sage/terracotta indicators, crisp Swiss typography, generous whitespace, tactile cards, and clear operational controls.",
+  "theme": "Light theme default with high contrast, calm business neutrals, subtle warm slate borders, and soft non-neon delta indicators.",
+  "language_system": {
+    "default_language": "pl",
+    "supported": ["pl", "ru"],
+    "switcher_location": "Top header sticky navigation bar with accessible segmented pill selector ('PL' | 'RU')"
+  },
+  "typography": {
+    "font_pairings": {
+      "headings": "Cabinet Grotesk / Plus Jakarta Sans / General Sans (Fallback: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
+      "body": "Plus Jakarta Sans / Inter / IBM Plex Sans",
+      "monospaced_numbers": "JetBrains Mono / ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    },
+    "hierarchy": {
+      "h1": "text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900",
+      "h3": "text-lg sm:text-xl font-semibold text-slate-900",
+      "kpi_value": "font-mono text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "kpi_label": "text-xs uppercase tracking-[0.12em] font-medium text-slate-500",
+      "table_header": "text-xs font-semibold uppercase tracking-wider text-slate-500",
+      "table_body": "text-sm text-slate-700 font-normal",
+      "numeric_delta": "font-mono text-sm font-semibold inline-flex items-center gap-1",
+      "badge_text": "text-xs font-medium tracking-wide"
+    }
+  },
+  "colors": {
+    "background_canvas": "#F8FAFC",
+    "surface_card": "#FFFFFF",
+    "surface_subtle": "#F1F5F9",
+    "surface_active": "#E2E8F0",
+    "border_default": "#E2E8F0",
+    "border_strong": "#CBD5E1",
+    "text_primary": "#0F172A",
+    "text_secondary": "#475569",
+    "text_muted": "#94A3B8",
+    "brand_accent": "#0F172A",
+    "brand_action": "#2563EB",
+    "calm_up_price_increase": {
+      "text": "#991B1B",
+      "text_accessible": "#B91C1C",
+      "background": "#FEF2F2",
+      "border": "#FECACA",
+      "badge_bg": "#FEE2E2",
+      "indicator_dot": "#DC2626",
+      "description": "Quiet, non-neon red/rose hue that alerts without eye strain"
+    },
+    "calm_down_price_decrease": {
+      "text": "#166534",
+      "text_accessible": "#15803D",
+      "background": "#F0FDF4",
+      "border": "#BBF7D0",
+      "badge_bg": "#DCFCE7",
+      "indicator_dot": "#16A34A",
+      "description": "Natural sage/emerald hue for cost savings and reductions"
+    },
+    "calm_neutral_unchanged": {
+      "text": "#475569",
+      "background": "#F8FAFC",
+      "border": "#E2E8F0",
+      "indicator_dot": "#94A3B8"
+    },
+    "warning_attention": {
+      "text": "#9A3412",
+      "background": "#FFF7ED",
+      "border": "#FED7AA",
+      "indicator_dot": "#EA580C",
+      "description": "Muted terracotta/amber for quantity, grammage or packaging discrepancies"
+    }
+  },
+  "layout_and_spacing": {
+    "grid_structure": "Max width max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8",
+    "bento_kpi_grid": "grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4",
+    "two_column_workspace": "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
+    "left_workspace_col": "lg:col-span-8 space-y-6",
+    "right_workspace_col": "lg:col-span-4 space-y-6",
+    "card_padding": "p-5 sm:p-6",
+    "border_radius": "rounded-xl border border-slate-200/90 shadow-sm bg-white"
+  },
+  "components_structure": {
+    "header": {
+      "type": "Sticky Glass Header",
+      "specs": "sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200",
+      "elements": [
+        "Brand Logo + Name: 'DostawaCena' with receipt check icon and version pill",
+        "Netto/Brutto calculation toggle switch",
+        "Supplier comparison mode switch (Same Supplier vs All Past Suppliers)",
+        "Language switch pill button (PL / RU) with active state",
+        "Quick Action: Export CSV button & New Scan reset button"
+      ]
+    },
+    "hero_and_upload": {
+      "type": "Hero & Dropzone Zone",
+      "elements": [
+        "Concise title: 'Szybka weryfikacja cen w dostawach' / 'Быстрая проверка цен в накладных'",
+        "One-line subtitle explaining instant delta extraction from photo/PDF",
+        "Large tactile drag-and-drop file upload zone (accepts PDF, JPG, PNG, phone camera)",
+        "Preloaded Demo Delivery Button ('Wczytaj przykładową fakturę: Hurtownia Spożywcza GastroPack')",
+        "Live progress pipeline tracker with 3 steps: 1. Rozpoznawanie dokumentu (OCR) -> 2. Wyodrębnianie pozycji -> 3. Porównanie z bazą cen"
+      ]
+    },
+    "kpi_summary_cards": {
+      "cards": [
+        {
+          "id": "kpi-total-items",
+          "label_pl": "Pozycji w dostawie",
+          "label_ru": "Позиций в накладной",
+          "icon": "FileSpreadsheet"
+        },
+        {
+          "id": "kpi-increased",
+          "label_pl": "Podrożało",
+          "label_ru": "Подорожало",
+          "icon": "TrendingUp",
+          "color_theme": "calm_up_price_increase"
+        },
+        {
+          "id": "kpi-decreased",
+          "label_pl": "Staniało / Bez zmian",
+          "label_ru": "Подешевело / Без изм.",
+          "icon": "TrendingDown",
+          "color_theme": "calm_down_price_decrease"
+        },
+        {
+          "id": "kpi-net-diff",
+          "label_pl": "Łączna różnica",
+          "label_ru": "Общая разница суммы",
+          "icon": "Scale"
+        }
+      ]
+    },
+    "comparison_table_and_cards": {
+      "filter_chips": [
+        {"id": "all", "label_pl": "Wszystkie", "label_ru": "Все"},
+        {"id": "increased", "label_pl": "Tylko podrożałe", "label_ru": "Только подорожавшие"},
+        {"id": "attention", "label_pl": "Wymagają uwagi (gramatura/ilość)", "label_ru": "Требуют внимания (граммовка/кол-во)"},
+        {"id": "decreased", "label_pl": "Staniały / Bez zmian", "label_ru": "Подешевели / Без изменений"}
+      ],
+      "columns_desktop": [
+        "Pozycja / Towar (Editable Name + Category)",
+        "Ilość & Jedn. (szt., kg, l, op.) with grammage alert if changed",
+        "Cena poprz. (Było - editable past price)",
+        "Cena akt. (Stało - current delivery price)",
+        "Różnica zł (Delta amount in PLN)",
+        "Różnica % (Delta percentage with soft tag)",
+        "Akcje (Inline Quick Edit, Accept, Revert)"
+      ],
+      "mobile_card_view": "Tailored mobile responsive card view rendering each line item with side-by-side Było / Stało split badges, quantity chips, and quick-tap inline input drawer."
+    },
+    "delivery_history_and_memory": {
+      "section_pl": "Historia dostaw i pamięć cen",
+      "section_ru": "История поставок и память прошлых цен",
+      "features": [
+        "Catalog of recognized vendors: e.g. Mlekovita Hurtownia, GastroPack Sp. z o.o., Warzywa & Owoce Hurt, BioHurt Polska",
+        "Date, Document Number (FV/2026/03/142), items count, and balance change summary",
+        "Search bar for price memory lookup by item name (e.g. 'Mleko 3.2%', 'Olej rzepakowy', 'Kawa ziarnista 1kg')",
+        "Export CSV button for accounting / ERP import"
+      ]
+    }
+  },
+  "interactive_states_and_rules": {
+    "inline_editing": "User can click on any price (akt. or poprz.) or quantity to modify values manually; summary KPIs, delta amount, and percent recompute instantly in real-time.",
+    "netto_brutto_toggle": "Instant recalculation with standard Polish VAT tiers (23%, 8%, 5%, 0%) with clear indicator badge.",
+    "supplier_mode_toggle": "Toggles comparison against either 'Ten sam dostawca' (Exact match) or 'Najniższa / ostatnia cena w bazie' (Cross-supplier benchmark).",
+    "csv_export": "Generates structured CSV with columns: Nazwa, Dostawca, Data, Ilość, Jednostka, Cena_Poprzednia_Netto, Cena_Aktualna_Netto, VAT, Cena_Aktualna_Brutto, Roznica_PLN, Roznica_Procent, Status."
+  },
+  "image_urls": {
+    "sample_invoice_thumbnail": "https://images.unsplash.com/photo-1545941962-1b6654eb8072?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxwYXBlciUyMGRvY3VtZW50JTIwcmVjZWlwdCUyMGludm9pY2V8ZW58MHx8fHwxNzk2MDYyMzM3fDA&ixlib=rb-4.1.0&q=85",
+    "description": "Authentic physical delivery document thumbnail used in the demo preview drawer and scan summary view"
+  },
+  "data_testid_manifest": {
+    "header": {
+      "brand_logo": "brand-logo",
+      "lang_pl": "lang-switch-pl",
+      "lang_ru": "lang-switch-ru",
+      "tax_mode_toggle": "tax-mode-toggle",
+      "supplier_mode_toggle": "supplier-mode-toggle",
+      "export_csv_btn": "header-export-csv-btn",
+      "new_scan_btn": "header-new-scan-btn"
+    },
+    "upload_zone": {
+      "dropzone": "invoice-dropzone",
+      "file_input": "invoice-file-input",
+      "demo_button": "load-demo-invoice-btn",
+      "start_scan_btn": "start-scan-btn",
+      "progress_bar": "scan-progress-bar",
+      "step_indicator": "scan-step-indicator"
+    },
+    "kpi_section": {
+      "kpi_total_items": "kpi-card-total-items",
+      "kpi_increased_count": "kpi-card-increased-count",
+      "kpi_decreased_count": "kpi-card-decreased-count",
+      "kpi_total_delta": "kpi-card-total-delta"
+    },
+    "filters": {
+      "filter_all": "filter-chip-all",
+      "filter_increased": "filter-chip-increased",
+      "filter_attention": "filter-chip-attention",
+      "filter_decreased": "filter-chip-decreased",
+      "search_input": "table-search-input"
+    },
+    "table": {
+      "container": "comparison-table-container",
+      "row_item": "comparison-table-row",
+      "item_name_input": "item-name-input",
+      "item_qty_input": "item-qty-input",
+      "item_past_price_input": "item-past-price-input",
+      "item_current_price_input": "item-current-price-input",
+      "item_delta_value": "item-delta-value",
+      "item_delta_percent": "item-delta-percent"
+    },
+    "history": {
+      "container": "delivery-history-container",
+      "history_row": "delivery-history-row",
+      "history_csv_btn": "history-export-csv-btn",
+      "price_lookup_input": "price-lookup-input"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build the application in /app/frontend/src using clean modern JavaScript React (.js/.jsx). Do not use .tsx files.",
+    "Implement full bilingual text dictionary for Polish (default) and Russian, toggleable on the fly with seamless state retention.",
+    "Provide a realistic default rich demo dataset of a Polish food/beverage or gastronomy delivery invoice (Hurtownia Spożywcza GastroPack, NIP, FV numer, 8 realistic items with butter, milk, coffee beans, rapeseed oil, mozzarella, takeaway boxes, sugar, flour).",
+    "Include both price increase items (e.g. Masło Extra +14%, Kawa ziarnista +9%), price decrease/stable items (Mąka pszenna -4%, Cukier biały 0%), and grammage/packaging warning items (Opakowania na wynos 500 szt. zamiast 1000 szt. - zmiana gramówki/pakowania).",
+    "Keep the palette clean, airy, modern business aesthetic with warm slate borders and soft non-neon tints: rose/red bg #FEF2F2 with text #991B1B for price hikes, sage green bg #F0FDF4 with text #166534 for price drops, and amber bg #FFF7ED for pack/grammage alerts.",
+    "Ensure the dropzone supports drag-and-drop, real file reading (preview image or document name), immediate 'One-click Demo' preloading, and an animated 3-step progress simulator ('Rozpoznawanie dokumentu' -> 'Wyodrębnianie pozycji' -> 'Porównanie z bazą cen').",
+    "Make all rows in the comparison table editable with immediate recalculation of KPI cards and delta percentages.",
+    "Add functional CSV export that downloads real .csv data based on the current delivery or history.",
+    "Ensure complete responsive layout: full table on desktop/tablet, touch-optimized card layout on mobile screens with visible data-testid attributes everywhere."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Avoid AI slop and generic centered templates. Use asymmetric business ledger balance, crisp borders, and monospaced financial numbers.",
+    "Do NOT use neon gradients or bright glowing colors for price increase. Use calm, authoritative editorial shades (Rose/Burgundy #991B1B on soft blush #FEF2F2).",
+    "Every interactive element and key informational metric MUST include data-testid attributes matching the manifest above.",
+    "Keep header non-transparent with high-quality backdrop-blur-md bg-white/90 and solid bottom border.",
+    "Do not apply global 'transition: all' to prevent animation jitter; use targeted transitions on hover and background states."
+  ]
+}
